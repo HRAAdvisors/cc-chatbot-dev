@@ -1,7 +1,9 @@
+import { describeService } from './service-descriptions';
+
 // Auto-generated from digital_inclusion_resources_claude enhanced.xlsx
 // 111 services: 73 local, 38 national
 
-export const SERVICES = [
+const RAW_SERVICES = [
   { name: 'Alexander Library', type: 'Digital Skills Training', phone: '(702) 633-2880', url: 'https://www.learningexpresshub.com/ProductEngine/LELIndex.html#/learningexpresslibrary/libraryhome?authtoken=2c9804bd-ab08-4861-b958-86049fd11708', address: '1755 W Alexander Rd, North, Las Vegas, NV 89032', lat: 36.231806, long: -115.164766, description: 'Open to Clark County residents. Offers digital skills training via the EBSCO LearningExpress Library.', languages: 'English' },
   { name: 'Aliante Library', type: 'Digital Skills Training', phone: '(702) 839-2980', url: 'https://www.learningexpresshub.com/ProductEngine/LELIndex.html#/learningexpresslibrary/libraryhome?authtoken=2c9804bd-ab08-4861-b958-86049fd11708', address: '2400 W Deer Springs Way, North Las Vegas, NV 89084', lat: 36.28519, long: -115.175421, description: 'Open to Clark County residents. Offers digital skills training via the EBSCO LearningExpress Library.', languages: 'English' },
   { name: 'Blind Center of Nevada (BCN)', type: 'Digital Skills Training', phone: '(702) 642-6000', url: 'https://www.blindcenter.org/programs/computer-technology', address: '1001 N Bruce St, Las Vegas, NV 89101', lat: 36.182844, long: -115.125439, description: 'Open to BCN members. Offers guided instruction including shortcut key commands on a Windows PC, setting up a smartphone or tablet, master Microsoft Word and Excel, and develop employability skills.', languages: 'English' },
@@ -113,6 +115,9 @@ export const SERVICES = [
   { name: 'Walmart Restored', type: 'Low-Cost Retail Options', phone: '(800) 925-6278', url: 'https://www.walmart.com/', address: 'Online / National', lat: null, long: null, description: 'Commercial retailer, no eligibility requirements. Walmart Restored sells refurbished electronics from approved sellers, with a return window noted on each listing. Prices and quality vary by seller, so verify current offers and return terms on the retailer website.', languages: 'English' },
   { name: 'Back Market', type: 'Low-Cost Retail Options', phone: null, url: 'https://www.backmarket.com/en-us', address: 'Online / National', lat: null, long: null, description: 'Commercial online marketplace, no eligibility requirements. Sells refurbished laptops, tablets and phones that typically include a warranty. Prices vary by item, so verify current offers and warranty terms on the retailer website.', languages: 'English' },
 ];
+
+// Fill in a generic "About this program" for records that have no description (see lib/service-descriptions.ts).
+export const SERVICES = RAW_SERVICES.map((service) => ({ ...service, description: describeService(service) }));
 
 // Some records carry a comma-joined multi-type string (e.g. "Digital Skills
 // Training, Device Access Resources") — split those out before deduping.
