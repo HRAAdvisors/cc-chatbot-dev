@@ -21,7 +21,7 @@ export function LanguageProvider({ children, initialLocale, pageTitle }: { child
   const t = useCallback((key: string, values?: TranslationValues) => translate(locale, key, values), [locale]);
   useEffect(() => {
     document.documentElement.lang = locale;
-    document.title = pageTitle ? translate(locale, pageTitle) : `BACE Hub | ${translate(locale, 'Clark County')}`;
+    document.title = pageTitle ? translate(locale, pageTitle) : `Connect Clark | ${translate(locale, 'Clark County')}`;
     return () => { document.documentElement.lang = 'en'; };
   }, [locale, pageTitle]);
   const value = useMemo(() => ({ locale, localeRef, setLocale, t }), [locale, setLocale, t]);

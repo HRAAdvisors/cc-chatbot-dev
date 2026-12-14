@@ -69,7 +69,7 @@ test('current recommendation and filtered services override general matches', ()
 test('Spanish case note is localized and preserves the original query', () => {
   const data = { messages: [{ role: 'user', text: 'Necesito una computadora' }] };
   const note = buildCaseNote(data, key => translate('es', key));
-  assert.match(note, /Nota de caso de BACE Hub/);
+  assert.match(note, /Nota de caso de Connect Clark/);
   assert.match(note, /Consulta de búsqueda: Necesito una computadora/);
   assert.doesNotMatch(note, /Search query|Matched referral|Status/);
 });

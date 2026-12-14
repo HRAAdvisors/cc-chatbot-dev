@@ -31,8 +31,8 @@ export function qrPayload(resources: Resource[], t: Translate) {
     const contact = resource.service?.phone || resource.url || "";
     return `${resource.name}${contact ? ` | ${contact}` : ""}`;
   });
-  let text = [t("BACE Hub resource list"), ...lines].join("\n");
-  if (text.length > 1400) text = [t("BACE Hub resource list"), ...resources.map((resource) => `${resource.name}${resource.service?.phone ? ` | ${resource.service.phone}` : ""}`)].join("\n").slice(0, 1400);
+  let text = [t("Connect Clark resource list"), ...lines].join("\n");
+  if (text.length > 1400) text = [t("Connect Clark resource list"), ...resources.map((resource) => `${resource.name}${resource.service?.phone ? ` | ${resource.service.phone}` : ""}`)].join("\n").slice(0, 1400);
   return text;
 }
 
@@ -62,7 +62,7 @@ export function residentListDocument({ resources, t, locale, area, date, prepare
     return `<section style="background:${tint.fill};border-color:${tint.border}"><h2>${escapeHtml(t(CATEGORY_LABELS[category]))}</h2>${cards}</section>`;
   }).join(""); }
   const footer = `<footer><p>${escapeHtml(t("Prices and availability can change. Call each provider first to confirm cost and eligibility."))}</p><p class="help">${escapeHtml(t("Emergency: 911 · Crisis line: 988 · Community services: 211"))}</p></footer>`;
-  const page2 = conversation?.length ? `<div class="page"><h1>${escapeHtml(t("Questions and answers"))}</h1><p class="meta">${escapeHtml(t("These answers came from an AI assistant using BACE Hub directory data. Confirm details with each provider."))}</p>${conversation.map((exchange) => `<div class="qa"><p class="q">${escapeHtml(exchange.question)}</p><p>${escapeHtml(exchange.answer)}</p>${exchange.mentioned.length ? `<p class="line">${escapeHtml(t("Resources mentioned"))}: ${escapeHtml(exchange.mentioned.join(", "))}</p>` : ""}</div>`).join("")}${footer}</div>` : "";
+  const page2 = conversation?.length ? `<div class="page"><h1>${escapeHtml(t("Questions and answers"))}</h1><p class="meta">${escapeHtml(t("These answers came from an AI assistant using Connect Clark directory data. Confirm details with each provider."))}</p>${conversation.map((exchange) => `<div class="qa"><p class="q">${escapeHtml(exchange.question)}</p><p>${escapeHtml(exchange.answer)}</p>${exchange.mentioned.length ? `<p class="line">${escapeHtml(t("Resources mentioned"))}: ${escapeHtml(exchange.mentioned.join(", "))}</p>` : ""}</div>`).join("")}${footer}</div>` : "";
   return `<!doctype html><html lang="${locale === "es" ? "es" : "en"}"><head><meta charset="utf-8"><title>${escapeHtml(title)}</title><style>
 @page{size:letter;margin:14mm}*{box-sizing:border-box}body{margin:0;font-family:"Public Sans",Arial,sans-serif;color:#1b2a41;font-size:12.5px;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border-bottom:2px solid #1F4E9C;padding-bottom:10px;margin-bottom:14px}

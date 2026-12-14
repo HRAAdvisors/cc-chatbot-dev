@@ -54,7 +54,7 @@ export default function WorkspacePanel({ view, hasResults, onViewChange, onClose
           <PanelLeftClose aria-hidden="true" className="hidden sm:block" /><X aria-hidden="true" className="sm:hidden" />
         </Dialog.Close>
       </div>}
-      <Dialog.Description className="sr-only">{t(isGuide ? "Find local support and learn how to use BACE Hub." : "Browse resources, add resident needs, share selections, or learn how to use this tool.")}</Dialog.Description>
+      <Dialog.Description className="sr-only">{t(isGuide ? "Find local support and learn how to use Connect Clark." : "Browse resources, add resident needs, share selections, or learn how to use this tool.")}</Dialog.Description>
       {!isGuide && <div className="border-b border-border px-5 py-3">
         <ToggleGroup aria-label={t("Workspace tools")} value={view ? [view] : []} onValueChange={(values) => { if (values[0]) onViewChange(values[0] as PanelView); }} className="bace-panel-switcher" size="sm">
           {views.filter(({ id }) => hasResults || id === "help").map(({ id, label }) => <ToggleGroupItem key={id} value={id}>{t(label)}</ToggleGroupItem>)}

@@ -344,7 +344,7 @@ export default function ResourceFinder() {
       const pdf = createChatPdf(recommendationsText(shortlist, t, includeAddress ? address : undefined), await loadPdfFont(), t("Resident recommendations"));
       if (activeGeneration !== generation.current) return;
       const url = URL.createObjectURL(pdf.output("blob"));
-      const link = document.createElement("a"); link.href = url; link.download = "bace-hub-resources.pdf"; link.click();
+      const link = document.createElement("a"); link.href = url; link.download = "connect-clark-resources.pdf"; link.click();
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
       setStatus("Recommendations PDF prepared.");
     } catch { if (activeGeneration === generation.current) setStatus("Download failed. Please try again."); }
@@ -456,8 +456,8 @@ export default function ResourceFinder() {
     <div className={cn("resource-finder bace-app flex min-h-dvh flex-col bg-background font-sans text-foreground", !home && !questionnaire && !tableView && "finder-with-chat")} style={{ "--bace-content-w": home || chatView || questionnaire ? "var(--bace-page-content-w)" : tableView ? "80rem" : "48rem" } as CSSProperties} data-panel-open={panel !== null && panel !== "help"} data-list-aside={showAside ? (listOpen ? "open" : "collapsed") : undefined}>
       <SessionTimeout key={session} onExpire={reset} />
         <header ref={headerRef} className="bace-header">
-          <button type="button" aria-label={t("BACE Hub home")} onClick={goHome} className="bace-brand">
-            <span>BACE <span className="bace-brand-hub">Hub</span></span>
+          <button type="button" aria-label={t("Connect Clark home")} onClick={goHome} className="bace-brand">
+            <span>Connect <span className="bace-brand-hub">Clark</span></span>
           </button>
           <nav aria-label={t("Workspace tools")} className="bace-header-nav">
             {hasSession && <button type="button" className="bace-header-icon" onClick={startOver} aria-label={t("Start new chat")} title={t("Start new chat")}><RotateCcw className="size-5" aria-hidden="true" /></button>}

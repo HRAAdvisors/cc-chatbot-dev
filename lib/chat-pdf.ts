@@ -5,7 +5,7 @@ export function createChatPdf(transcript: string, font: string, title: string) {
   doc.addFileToVFS('NotoSans-Regular.ttf', font);
   doc.addFont('NotoSans-Regular.ttf', 'NotoSans', 'normal');
   doc.setFont('NotoSans');
-  doc.setProperties({ title, creator: 'BACE Hub' });
+  doc.setProperties({ title, creator: 'Connect Clark' });
   doc.setFontSize(10);
   const margin = 48;
   const width = doc.internal.pageSize.getWidth();

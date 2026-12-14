@@ -10,7 +10,7 @@ import { MessageScrollerProvider, MessageScroller, MessageScrollerContent, Messa
 import type { useResourceChat } from "./useResourceChat";
 
 export function AssistantLabel() {
-  return <span className="bace-assistant-head">BACE Hub</span>;
+  return <span className="bace-assistant-head">Connect Clark</span>;
 }
 
 function ReplyText({ text }: { text: string }) {

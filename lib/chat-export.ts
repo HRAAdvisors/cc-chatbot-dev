@@ -35,7 +35,7 @@ export function buildCaseNote(data: ChatExportData, t: Translate, referral?: str
   const { query, referrals } = getCaseNoteOptions(data, t);
   const match = referral && referrals.includes(referral) ? referral : referrals.length === 1 ? referrals[0] : undefined;
   return [
-    t('BACE Hub case note'),
+    t('Connect Clark case note'),
     `${t('Search query')}: ${query}`,
     ...(data.address ? [`${t('Current address')}: ${data.address}`] : []),
     `${t('Matched referral')}: ${match?.replace(/^- /, '') || t(referrals.length ? 'Select a matched resource.' : 'No matched resource recorded.')}`,
@@ -49,7 +49,7 @@ export function buildChatExport(data: ChatExportData, t: Translate, now = new Da
   const section = (title: string, value: string) => `${t(title)}:\n${value}`;
 
   const transcript = [
-    `BACE Hub | ${t('Clark County')}`,
+    `Connect Clark | ${t('Clark County')}`,
     t('Chat transcript'),
     section('Exported at (UTC)', timestamp),
     t('Conversation text and lookup records are included. Suggested resources do not confirm eligibility, availability, or receipt of service.'),

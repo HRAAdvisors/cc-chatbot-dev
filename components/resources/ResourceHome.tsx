@@ -40,7 +40,7 @@ export default function ResourceHome({ input, feedback, onChat, onNeeds, onTour,
         <div className="bace-tool-copy">
           <h2 id="tool-panel-title" className="bace-tool-title">{t("What this tool does")}</h2>
           <p className="bace-tool-text">
-            {t("BACE Hub finds low-cost internet, free or low-cost devices, and digital skills help near a resident's address, then lets you print or send the list.")}{" "}
+            {t("Connect Clark finds low-cost internet, free or low-cost devices, and digital skills help near a resident's address, then lets you print or send the list.")}{" "}
             <button type="button" className="bace-inline-tour" onClick={onTour}>{t("Take a tour")}</button>{t(", or start with one of these:")}
           </p>
         </div>

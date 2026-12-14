@@ -17,7 +17,7 @@ export const spanish: Record<string, string> = {
   'Copy Case Note': 'Copiar nota de caso',
   'Case note': 'Nota de caso',
   'Case note copied.': 'Nota de caso copiada.',
-  'BACE Hub case note': 'Nota de caso de BACE Hub',
+  'Connect Clark case note': 'Nota de caso de Connect Clark',
   'Search query': 'Consulta de búsqueda',
   'Matched referral': 'Recurso coincidente',
   'Select a matched resource.': 'Seleccione un recurso coincidente.',
